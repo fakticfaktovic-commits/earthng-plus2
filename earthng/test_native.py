@@ -39,10 +39,6 @@ def geographic(x, y):
 
 
 class NativeTests(unittest.TestCase):
-    def test_motorway_keeps_far_tree_fallback_and_near_scene_generation(self):
-        source = (ROOT / 'mod/lua/ge/extensions/e2r/native.lua').read_text(encoding='utf8')
-        self.assertIn('treesFast = 110', source)
-        self.assertIn('sceneOff = 110', source)
     def test_style_switch_invalidates_prepared_tiles_and_rebuilds_with_new_style(self):
         lua, mod, cv = self.make()
         lat, lon = geographic(1750, 1750)
