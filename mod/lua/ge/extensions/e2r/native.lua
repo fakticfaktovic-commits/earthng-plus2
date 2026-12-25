@@ -128,15 +128,15 @@ local PATH = {seconds = 24, reach = 2500, minShare = .4, stopShare = .85, bubble
   side = 230, sideCost = 120, lateFrom = 40,
   half = 70, sleeveFrom = 15, sleeveFull = 45, sleeveHoldS = 20, farSleeve = 700, horizonSleeve = 1800,
   late = .5, grassLate = .15, sceneAfter = 2, grassAfter = 3, parked = 4,
-  -- a far tile's trees are cards (generator.lua VEG.CARD), cheap enough to stand until this speed
-  -- (its buildings wait for stream.farFast, as before)
-  treesFast = 45,
+  -- Far tree cards are the safety net until a near tile's full scene replaces them.
+  -- Never drop that safety net at motorway speed: doing so made a bare ring around the car.
+  treesFast = 110,
   -- the far tiles as the land's skin at speed (30.11): whole (buildings, tree cards) at any speed
   -- while the tile workers run, and wanted `skinS` s of driving ahead inside the sleeve
   skin = true, skinS = 40, fastSeconds = 14, skinMaxSpeed = 110,
-  -- m/s from which a late scene is not built (55 is 198 km/h; 40 until 1.12: a drive at 150 km/h
-  -- got no near scene at all, the user's "low-detail buildings where I am")
-  sceneOff = 55,
+  -- m/s from which a late near scene is not built. Keep full near scenes enabled through
+  -- ordinary motorway and very high speeds; the far tree cards remain underneath until replaced.
+  sceneOff = 110,
   -- ms a frame the generator gets at least while a near road is owed and due within `owedS` s,
   -- the car under `owedUnder` m/s (23.11, the user: the car reaches a tile and the far one still
   -- lies there). Between 2 and 15 m/s the frame gave 4 ms, and a town's roads alone asked for
