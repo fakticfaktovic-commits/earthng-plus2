@@ -1,3 +1,11 @@
+## Build 0.087 · keep trees around the car at motorway speed (2026-12-25)
+
+- Fixed the actual far/near streaming gap: far-tile tree cards are no longer disabled at 162 km/h. They remain as a fallback until the corresponding near tile's full scene replaces them, preventing a bare ring around the vehicle.
+- Near full-scene generation is no longer suppressed at 198 km/h; the cutoff is now 396 km/h. This lets the near tiles continue replacing distant tree cards with full trees at motorway and very high speeds.
+- Disabled the mod's speed-based reduction of the player's global detail distance (floor 1.0), so driving faster no longer pulls tree LOD transitions closer.
+- Corrected the 0.086 high-speed fill regression test's sample cell and added a policy regression test for the far-tree fallback / near-scene thresholds.
+- Build markers synchronized to 0.087 on `development` only. `stable/0.2` remains untouched. In-game FPS and visual confirmation are still required.
+
 ## Build 0.086 · motorway-speed tree preloading (2026-12-25)
 
 - Added a bounded forward forest-fill pass from 126 km/h: it starts without the slow-car delay, looks four seconds ahead within a 220 m radius, and plants up to 100 omitted crowns every 0.2 s, outside the nearest 45 m.
