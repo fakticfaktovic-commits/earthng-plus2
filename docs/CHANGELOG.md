@@ -1,3 +1,8 @@
+## Build 0.085 · temporary test build label (2026-12-25)
+
+- Advanced the development build ID from 0.083 to 0.085 at the user's request; no gameplay code changed.
+- Synchronized `release_info.lua` and `install.py`. This is a temporary test marker on `development`; `stable/0.2` remains untouched and can be restored by reverting these commits.
+
 ## Build 0.083 · verify development build label (2026-12-25)
 
 - Advanced the displayed development build ID from 0.082 to 0.083 for a small end-to-end install check; no gameplay code changed.
