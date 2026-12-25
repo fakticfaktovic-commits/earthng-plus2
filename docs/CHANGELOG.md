@@ -1,3 +1,9 @@
+## Build 0.088 · verify complete UI app installation (2026-12-25)
+
+- Synced the upstream `development` fix: BeamNG UI apps are now copied as complete directories rather than only `app.js` and `app.json`, so nested assets are installed too.
+- Added staged-copy and post-install SHA-256 file verification for each UI app. The installer uses a temporary directory before replacing the installed app and removes the retired combined grass/info app as before.
+- Kept the local motorway tree-streaming changes; advanced this development build marker to 0.088. `stable/0.2` remains untouched.
+
 ## Build 0.087 · keep trees around the car at motorway speed (2026-12-25)
 
 - Fixed the actual far/near streaming gap: far-tile tree cards are no longer disabled at 162 km/h. They remain as a fallback until the corresponding near tile's full scene replaces them, preventing a bare ring around the vehicle.
