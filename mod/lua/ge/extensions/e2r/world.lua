@@ -1895,10 +1895,10 @@ end
 -- of the pedal does not swap a wood's models. The value found changed by another hand (the
 -- game's options) is the player's new one.
 -- Motorway driving should not pull the detailed-tree transition close to the car:
--- the speed adjustment now starts at 198 km/h and reaches its modest 0.85 floor at 306 km/h.
+-- the speed adjustment now starts at 198 km/h and no longer reduces the player's detail distance.
 -- At the user's usual 150-200 km/h, most or all of the player's normal detail distance is kept.
 -- Only in the generator's auto mode: extreme and screenshot keep the player's own scale.
-LIMIT.lod = {slow = 55, fast = 85, least = .85, rate = .1, every = .2, var = '$pref::TS::detailAdjust'}
+LIMIT.lod = {slow = 55, fast = 85, least = 1, rate = .1, every = .2, var = '$pref::TS::detailAdjust'}
 function LIMIT.lodScale(base, current, speed, dt)
   local L = LIMIT.lod
   local w = math.max(0, math.min(1, (speed - L.slow) / (L.fast - L.slow)))
