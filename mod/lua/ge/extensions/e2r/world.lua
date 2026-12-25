@@ -200,13 +200,16 @@ local frameTimer = hptimer()
 -- sceneLag: s, a scene item queues as the road of a tile reached this much later (its grass 3x)
 local LIMIT = {pairsDriving = 3, pairsCatch = 6, pairsLanding = 24, plantBatch = 128, sceneLag = 3,
   forestStep = 0.12, forestKind = 1.5, forestMax = 2500, propMax = 600,
-  -- A wood's fill (generator.lua VEG.layers.fill; M.fillStep): omitted crowns are planted
-  -- ahead of the car. Normal/slow driving keeps the original 160 m fill; at motorway speed,
-  -- the look-ahead expands to four seconds and 220 m so the car reaches full trees, not LODs.
-  -- The fast pass stays bounded (100 crowns every 0.2 s) and starts outside the immediate 45 m.
+  -- A wood's fill (generator.lua VEG.layers.fill; M.fillStep): the trees a tile's cap left out
+  -- wait in cells of fillCell m and are planted within fillRadius m of the place a car that has
+  -- been under fillSlow m/s (50 km/h, as turf.lua STILL.slow; a walking pace before 21.11) for
+  -- fillAfter s will be in fillLead s, the farthest from the car first, fillRate of them a pass
+  -- every fillEvery s.
+  -- (1.12, the user: the trees are drawn again all the time. A moving car's fill is planted from
+  -- fillNear m out, where the trunks already standing hide it, to fillRadius; a standing car's
+  -- (under fillStand m/s) right up to it.)
   fillCell = 32, fillRadius = 160, fillSlow = 13.9, fillAfter = 1.2, fillLead = 3, fillRate = 120, fillEvery = .2,
   fillNear = 75, fillStand = .7,
-  fillFastFrom = 35, fillFastLead = 4, fillFastRadius = 220, fillFastRate = 100, fillFastNear = 45,
   -- Trees of one shape split into forestVariants^2 kinds by cells of forestCell m (0: off), and a
   -- commit takes kinds until forestLive crowns stand in them (see forestCommit)
   forestCell = 1000, forestVariants = 3, forestLive = 6000,
@@ -1234,44 +1237,33 @@ function M.fillStep(p, now)
     -- (a landing or a camera's jump is not a drive)
     if v < 200 then
       F.vx, F.vy = vx, vy
-      if (S.mode or 'auto') == 'auto' and v >= LIMIT.fillFastFrom then
-        -- At motorway speed, do not wait for the slow/standing fill timer: crowns
-        -- must be planted before the car reaches the tile.
-        F.slowSince = now - LIMIT.fillAfter
-      elseif v > LIMIT.fillSlow and (S.mode or 'auto') == 'auto' then
-        F.slowSince = nil
-      else
-        F.slowSince = F.slowSince or now
-      end
+      -- (extreme and screenshot: the wood is whole at any speed)
+      if v > LIMIT.fillSlow and (S.mode or 'auto') == 'auto' then F.slowSince = nil else F.slowSince = F.slowSince or now end
     end
   end
   if not last or now > last.t then F.at = {x = p.x, y = p.y, t = now} end
   if F.waiting <= 0 or not F.slowSince or now - F.slowSince < LIMIT.fillAfter then return end
   if F.passAt and now - F.passAt < LIMIT.fillEvery then return end
   F.passAt = now
-  local speedNow = math.sqrt((F.vx or 0) ^ 2 + (F.vy or 0) ^ 2)
-  local fast = (S.mode or 'auto') == 'auto' and speedNow >= LIMIT.fillFastFrom
-  local c = LIMIT.fillCell
-  local r = fast and LIMIT.fillFastRadius or LIMIT.fillRadius
-  local lead = fast and LIMIT.fillFastLead or LIMIT.fillLead
-  local nearDistance = fast and LIMIT.fillFastNear or LIMIT.fillNear
-  local ax, ay = p.x + (F.vx or 0) * lead, p.y + (F.vy or 0) * lead
+  local c, r = LIMIT.fillCell, LIMIT.fillRadius
+  local ax, ay = p.x + (F.vx or 0) * LIMIT.fillLead, p.y + (F.vy or 0) * LIMIT.fillLead
   local near = {}
   for cx = math.floor((ax - r) / c), math.floor((ax + r) / c) do
     for cy = math.floor((ay - r) / c), math.floor((ay + r) / c) do
       local key = (cx + 32768) * 65536 + cy + 32768
       local dCar = ((cx + .5) * c - p.x) ^ 2 + ((cy + .5) * c - p.y) ^ 2
+      local speedNow = math.sqrt((F.vx or 0) ^ 2 + (F.vy or 0) ^ 2)
       if F.cells[key] and ((cx + .5) * c - ax) ^ 2 + ((cy + .5) * c - ay) ^ 2 <= (r + c * .71) ^ 2
-          and (speedNow < LIMIT.fillStand or dCar >= nearDistance ^ 2) then
+          and (speedNow < LIMIT.fillStand or dCar >= LIMIT.fillNear ^ 2) then
         -- (the order is by the way from the car, not from where it is heading)
-        near[#near + 1] = {key, dCar}
+        near[#near + 1] = {key, ((cx + .5) * c - p.x) ^ 2 + ((cy + .5) * c - p.y) ^ 2}
       end
     end
   end
   if #near == 0 then return end
   -- the farthest first: a tree that appears between the trunks is seen less than one beside the car
   table.sort(near, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[1] < b[1] end)
-  local left = fast and LIMIT.fillFastRate or LIMIT.fillRate
+  local left = LIMIT.fillRate
   for _, one in ipairs(near) do
     local cell = F.cells[one[1]]
     while left > 0 and #cell > 0 do
@@ -1894,11 +1886,12 @@ end
 -- scale and every level are back. It moves `rate` of the player's scale a second, so a touch
 -- of the pedal does not swap a wood's models. The value found changed by another hand (the
 -- game's options) is the player's new one.
--- Motorway driving should not pull the detailed-tree transition close to the car:
--- the speed adjustment now starts at 198 km/h and no longer reduces the player's detail distance.
--- At the user's usual 150-200 km/h, most or all of the player's normal detail distance is kept.
--- Only in the generator's auto mode: extreme and screenshot keep the player's own scale.
-LIMIT.lod = {slow = 55, fast = 85, least = 1, rate = .1, every = .2, var = '$pref::TS::detailAdjust'}
+-- 23.11, the user: pulling away, the models are seen to lose their detail step by step. It
+-- began at 50 km/h and was at its least by 150: every drive through a town crossed the whole
+-- range. Now nothing changes under 110 km/h, the least (.6, was .45) comes at 230, and the
+-- scale moves half as fast. Only in the generator's auto mode: extreme and screenshot keep the
+-- player's own scale.
+LIMIT.lod = {slow = 30.5, fast = 64, least = .6, rate = .1, every = .2, var = '$pref::TS::detailAdjust'}
 function LIMIT.lodScale(base, current, speed, dt)
   local L = LIMIT.lod
   local w = math.max(0, math.min(1, (speed - L.slow) / (L.fast - L.slow)))
