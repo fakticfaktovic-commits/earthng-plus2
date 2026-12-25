@@ -1,3 +1,8 @@
+## Build 0.083 · verify development build label (2026-12-25)
+
+- Advanced the displayed development build ID from 0.082 to 0.083 for a small end-to-end install check; no gameplay code changed.
+- Synchronized `release_info.lua` and `install.py`. This change is on `development` only; `stable/0.2` remains untouched.
+
 ## Build 0.082 · repair runtime fast-art paths (2026-12-25)
 
 - Updated runtime texture lookups for houses, home trim/decorations, the building kit, sidewalks and outbuilding materials from retired fast-art v10/v12 paths to the active v14 pack. The installer migrates v10–v13 assets into v14 and removes the old directories, so stale lookups made the house/kit art appear unavailable and forced fallback rendering.
