@@ -1894,11 +1894,10 @@ end
 -- scale and every level are back. It moves `rate` of the player's scale a second, so a touch
 -- of the pedal does not swap a wood's models. The value found changed by another hand (the
 -- game's options) is the player's new one.
--- 23.11, the user: pulling away, the models are seen to lose their detail step by step. It
--- began at 50 km/h and was at its least by 150: every drive through a town crossed the whole
--- range. Now nothing changes under 110 km/h, the least (.6, was .45) comes at 230, and the
--- scale moves half as fast. Only in the generator's auto mode: extreme and screenshot keep the
--- player's own scale.
+-- Motorway driving should not pull the detailed-tree transition close to the car:
+-- the speed adjustment now starts at 198 km/h and reaches its modest 0.85 floor at 306 km/h.
+-- At the user's usual 150-200 km/h, most or all of the player's normal detail distance is kept.
+-- Only in the generator's auto mode: extreme and screenshot keep the player's own scale.
 LIMIT.lod = {slow = 55, fast = 85, least = .85, rate = .1, every = .2, var = '$pref::TS::detailAdjust'}
 function LIMIT.lodScale(base, current, speed, dt)
   local L = LIMIT.lod
