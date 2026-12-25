@@ -96,7 +96,7 @@ class ForestQueueTests(unittest.TestCase):
         self.lua.execute("""
           -- At 50 m/s the fast-fill center is 205 m ahead (four seconds).
           -- This cell is inside the 220 m fast radius, but outside the old 160 m/3 s ring.
-          local cx, cy = 11, 0
+          local cx, cy = 6, 0
           local key = (cx + 32768) * 65536 + cy + 32768
           S.fill = {cells={[key]={}}, waiting=1, planted=0, at={x=0,y=0,t=0}}
           S.mode = 'auto'
