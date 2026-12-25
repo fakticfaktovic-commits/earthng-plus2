@@ -1,33 +1,8 @@
-## Build 0.088 · verify complete UI app installation (2026-12-25)
+## Build 0.083 · make build-number HUD fully static (2026-12-25)
 
-- Synced the upstream `development` fix: BeamNG UI apps are now copied as complete directories rather than only `app.js` and `app.json`, so nested assets are installed too.
-- Added staged-copy and post-install SHA-256 file verification for each UI app. The installer uses a temporary directory before replacing the installed app and removes the retired combined grass/info app as before.
-- Kept the local motorway tree-streaming changes; advanced this development build marker to 0.088. `stable/0.2` remains untouched.
-
-## Build 0.087 · keep trees around the car at motorway speed (2026-12-25)
-
-- Fixed the actual far/near streaming gap: far-tile tree cards are no longer disabled at 162 km/h. They remain as a fallback until the corresponding near tile's full scene replaces them, preventing a bare ring around the vehicle.
-- Near full-scene generation is no longer suppressed at 198 km/h; the cutoff is now 396 km/h. This lets the near tiles continue replacing distant tree cards with full trees at motorway and very high speeds.
-- Disabled the mod's speed-based reduction of the player's global detail distance (floor 1.0), so driving faster no longer pulls tree LOD transitions closer.
-- Corrected the 0.086 high-speed fill regression test's sample cell and added a policy regression test for the far-tree fallback / near-scene thresholds.
-- Build markers synchronized to 0.087 on `development` only. `stable/0.2` remains untouched. In-game FPS and visual confirmation are still required.
-
-## Build 0.086 · motorway-speed tree preloading (2026-12-25)
-
-- Added a bounded forward forest-fill pass from 126 km/h: it starts without the slow-car delay, looks four seconds ahead within a 220 m radius, and plants up to 100 omitted crowns every 0.2 s, outside the nearest 45 m.
-- Moved speed-based tree-detail reduction farther out: it now starts at about 198 km/h and bottoms at 0.85 around 306 km/h, preserving the normal detail distance at the user's usual 150–200 km/h.
-- Added a LuaJIT regression test for the high-speed look-ahead ring. FPS and visual results still require in-game measurement; the change is intentionally bounded.
-- Synchronized build markers to 0.086 on `development` only. `stable/0.2` remains untouched.
-
-## Build 0.085 · temporary test build label (2026-12-25)
-
-- Advanced the development build ID from 0.083 to 0.085 at the user's request; no gameplay code changed.
-- Synchronized `release_info.lua` and `install.py`. This is a temporary test marker on `development`; `stable/0.2` remains untouched and can be restored by reverting these commits.
-
-## Build 0.083 · verify development build label (2026-12-25)
-
-- Advanced the displayed development build ID from 0.082 to 0.083 for a small end-to-end install check; no gameplay code changed.
-- Synchronized `release_info.lua` and `install.py`. This change is on `development` only; `stable/0.2` remains untouched.
+- Removed the Build Number HUD's Grass Debug event listener and all runtime data dependency. The app now renders the build ID as a static literal, updated once per build.
+- Synchronized the static HUD label, `release_info.lua`, installer `EXPECTED_BUILD_ID` and Performance Monitor report marker to 0.083.
+- Build-number display is independent of Grass Debug visibility and telemetry. In-game confirmation is still required.
 
 ## Build 0.082 · repair runtime fast-art paths (2026-12-25)
 
