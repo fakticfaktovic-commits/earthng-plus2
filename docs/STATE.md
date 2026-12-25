@@ -1,3 +1,5 @@
+Build 0.088: synced the upstream UI-app installation fix. `install.py` now copies complete app directories, verifies the staged and installed file sets by SHA-256, and replaces the installed app from a staging directory. Our local Build 0.087 motorway tree-streaming changes are preserved. Changes are on `development`; `stable/0.2` is untouched.
+
 # EarthNG Plus — рабочее состояние
 
 Build 0.087: corrected the motorway tree visibility gap. Far-tile tree cards are retained through 110 m/s (396 km/h), instead of being removed from 45 m/s (162 km/h), and late near-scene suppression is postponed from 55 to 110 m/s. Thus distant cards remain as a fallback while nearby full scenes are still generated and replace them. The speed-based global detail adjustment now has a 1.0 floor and no longer shortens the player's detail distance. The 0.086 fill regression test's sample cell was corrected; a policy regression test covers the new thresholds. FPS, pop-in and full-tree coverage require in-game measurement. Changes are on `development`; `stable/0.2` is untouched.
