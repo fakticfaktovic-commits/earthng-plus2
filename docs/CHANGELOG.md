@@ -1,3 +1,10 @@
+## Build 0.086 · motorway-speed tree preloading (2026-12-25)
+
+- Added a bounded forward forest-fill pass from 126 km/h: it starts without the slow-car delay, looks four seconds ahead within a 220 m radius, and plants up to 100 omitted crowns every 0.2 s, outside the nearest 45 m.
+- Moved speed-based tree-detail reduction farther out: it now starts at about 198 km/h and bottoms at 0.85 around 306 km/h, preserving the normal detail distance at the user's usual 150–200 km/h.
+- Added a LuaJIT regression test for the high-speed look-ahead ring. FPS and visual results still require in-game measurement; the change is intentionally bounded.
+- Synchronized build markers to 0.086 on `development` only. `stable/0.2` remains untouched.
+
 ## Build 0.085 · temporary test build label (2026-12-25)
 
 - Advanced the development build ID from 0.083 to 0.085 at the user's request; no gameplay code changed.
