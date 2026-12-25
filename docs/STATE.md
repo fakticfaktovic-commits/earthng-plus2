@@ -1,7 +1,5 @@
 # EarthNG Plus — рабочее состояние
 
-Build 0.085: временный тестовый номер билда по запросу пользователя (переход с 0.083 на 0.085). Игровая логика не менялась. `release_info.lua` и `install.py` синхронизированы на `0.085`; изменение находится только в `development`, ветка `stable/0.2` не затронута. После установки проверить отображение `BUILD 0.085` в BeamNG. При необходимости откатить тестовые коммиты в `development`. 
-
 Build 0.086: motorway-speed tree-streaming experiment. In auto mode, from 35 m/s (126 km/h), the forest fill queue now plants omitted crowns in a four-second forward look-ahead (220 m radius), capped at 100 crowns per 0.2 s and excluding the nearest 45 m. The speed-based detail reduction begins at 55 m/s (198 km/h) and has a conservative 0.85 floor at 85 m/s (306 km/h), so 150–200 km/h keeps nearly all of the player's normal tree detail distance. A LuaJIT regression test covers the fast look-ahead selection. FPS, pop-in and appearance must still be measured in BeamNG; no performance gain is claimed before that test. All changes are on `development`; `stable/0.2` is untouched.
 
 Build 0.079: сохранена защита от проваливания при стриминге грунта из 0.077; мостовой проход остаётся отключённым. Исправлен резервный путь создания деревьев: если ForestItem не создаётся и дерево переходит в TSStatic, ему явно назначается `collisionType = None`. Коллизии остальных объектов не меняются. Маркеры синхронизированы на 0.079; требуется проверка в BeamNG.
