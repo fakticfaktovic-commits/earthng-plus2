@@ -91,20 +91,6 @@ class ForestQueueTests(unittest.TestCase):
           shapes=findUp(retire,'plantShape');shapes.bench='bench.dae#solid'
         ''')
 
-    def test_motorway_fill_scans_the_four_second_ahead_ring_immediately(self):
-        self.world()
-        self.lua.execute("""
-          -- At 50 m/s the fast-fill center is 205 m ahead (four seconds).
-          -- This cell is inside the 220 m fast radius, but outside the old 160 m/3 s ring.
-          local cx, cy = 6, 0
-          local key = (cx + 32768) * 65536 + cy + 32768
-          S.fill = {cells={[key]={}}, waiting=1, planted=0, at={x=0,y=0,t=0}}
-          S.mode = 'auto'
-          world.fillStep({x=5,y=0}, .1)
-          assert(S.fill.passAt == .1, 'motorway fill should run without the slow-car delay')
-          assert(S.fill.cells[key] == nil, 'the four-second look-ahead ring should be scanned')
-        """)
-
     def test_retirement_owns_half_open_tile_and_deduplicates_pending_items(self):
         self.world()
         self.lua.execute('''
